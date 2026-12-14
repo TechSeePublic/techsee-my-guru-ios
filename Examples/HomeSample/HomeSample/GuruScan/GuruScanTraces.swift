@@ -2,7 +2,7 @@ import Foundation
 import TechSeeGuru
 
 /// One recorded scan, kept as a file, so it can be played back with no
-/// camera and nobody walking (Settings > QA switches).
+/// camera and nobody walking (see `GuruQASwitches`).
 ///
 /// `Documents/guru-scan-trace.json`: the Files app lists it under
 /// On My iPhone > HomeSample, and a file of that name put there by hand is

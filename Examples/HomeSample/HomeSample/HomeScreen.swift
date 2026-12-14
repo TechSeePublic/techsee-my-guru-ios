@@ -2,7 +2,7 @@ import SwiftUI
 import TechSeeGuru
 
 /// The host's own screen, with the one button that runs the SDK's flow.
-struct NetworkScreen: View {
+struct HomeScreen: View {
     @StateObject private var guru = GuruScan()
     @State private var isStarting = false
     @State private var isShowingGuru = false
@@ -16,6 +16,8 @@ struct NetworkScreen: View {
 
     /// The floors and rooms to pick from, edited in Settings > Floors and rooms.
     @ObservedObject private var locations = GuruLocationLists.shared
+    @ObservedObject private var branding = GuruBranding.shared
+    /// The account, typed in Settings > Guru account.
     @AppStorage("guru.environment") private var guruEnvironment = DemoCredentials.environment
     @AppStorage("guru.apiKey") private var guruAPIKey = DemoCredentials.apiKey
     @AppStorage("guru.apiSecret") private var guruAPISecret = DemoCredentials.apiSecret
@@ -42,14 +44,15 @@ struct NetworkScreen: View {
                 VStack(spacing: 12) {
                     SectionTitle("Wi-Fi Coverage")
 
-                    PrimaryButton(title: "Scan my Wi-Fi coverage", isBusy: isStarting) { startScan() }
+                    PrimaryButton(title: "Start Wi-Fi Scan", isBusy: isStarting) { startScan() }
                         .disabled(!guruCredentials.isComplete)
                         .opacity(guruCredentials.isComplete ? 1 : 0.5)
 
-                    if let message = guru.message {
+                    if let message = guru.message ?? (guruCredentials.isComplete
+                        ? nil : "Fill in the Guru account in Settings to start a scan.") {
                         Text(message)
                             .font(.system(size: 13))
-                            .foregroundStyle(Palette.accent)
+                            .foregroundStyle(branding.accent)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
 
@@ -87,18 +90,6 @@ struct NetworkScreen: View {
                     .onChange(of: locations.floors) { keepLocationInLists() }
                     .onChange(of: locations.rooms) { keepLocationInLists() }
 
-                    SectionTitle("Guru account").padding(.top, 10)
-                    VStack(spacing: 0) {
-                        credentialField("Environment", text: $guruEnvironment)
-                        Divider()
-                        credentialField("API key", text: $guruAPIKey)
-                        Divider()
-                        credentialField("API secret", text: $guruAPISecret, isSecret: true)
-                        Divider()
-                        credentialField("Customer ID", text: $guruCustomerID)
-                    }
-                    .padding(.horizontal, 14)
-                    .background(Palette.tile, in: RoundedRectangle(cornerRadius: 14))
                 }
                 .padding(16)
                 .background(Palette.card)
@@ -122,7 +113,7 @@ struct NetworkScreen: View {
     /// listening, then run the Shortcut. The scan opens when the Shortcuts
     /// app hands back.
     private func startScan() {
-        GuruDiagnosticLog.write("tapped Scan my Wi-Fi coverage")
+        GuruDiagnosticLog.write("tapped Start Wi-Fi Scan")
         isStarting = true
         Task {
             keepLocationInLists()
@@ -202,26 +193,5 @@ struct NetworkScreen: View {
         isWaitingForShortcut = false
         hasLeftForShortcut = false
         isStarting = false
-    }
-
-    private func credentialField(_ name: String, text: Binding<String>, isSecret: Bool = false) -> some View {
-        HStack {
-            Text(name)
-                .font(.system(size: 13))
-                .foregroundStyle(Palette.secondary)
-                .frame(width: 96, alignment: .leading)
-            Group {
-                if isSecret {
-                    SecureField(name, text: text)
-                } else {
-                    TextField(name, text: text)
-                }
-            }
-            .font(.system(size: 13, design: .monospaced))
-            .textInputAutocapitalization(.never)
-            .autocorrectionDisabled()
-            .multilineTextAlignment(.trailing)
-        }
-        .padding(.vertical, 12)
     }
 }

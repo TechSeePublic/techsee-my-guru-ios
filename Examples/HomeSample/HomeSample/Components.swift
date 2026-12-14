@@ -4,17 +4,19 @@ enum Palette {
     static let page = Color(red: 0.965, green: 0.965, blue: 0.965)
     static let card = Color.white
     static let tile = Color(red: 0.955, green: 0.955, blue: 0.955)
-    static let accent = Color(red: 0.93, green: 0.11, blue: 0.14)
+    /// The brand color of the palette picked in Settings.
+    @MainActor static var accent: Color { GuruBranding.shared.accent }
     static let online = Color(red: 0.0, green: 0.55, blue: 0.24)
     static let secondary = Color(red: 0.42, green: 0.42, blue: 0.42)
 }
 
 struct TabBar: View {
     @Binding var tab: AppTab
+    @ObservedObject private var branding = GuruBranding.shared
 
     var body: some View {
         HStack(spacing: 0) {
-            item("Network", "globe", .network)
+            item("Home", "house", .home)
             item("Settings", "gearshape", .settings)
         }
         .padding(6)
@@ -32,7 +34,7 @@ struct TabBar: View {
                 Image(systemName: symbol).font(.system(size: 18))
                 Text(title).font(.system(size: 10, weight: .semibold))
             }
-            .foregroundStyle(isOn ? Palette.accent : Color.primary)
+            .foregroundStyle(isOn ? branding.accent : Color.primary)
             .frame(maxWidth: .infinity)
             .frame(height: 48)
             .background(isOn ? Color.black.opacity(0.07) : .clear, in: Capsule())
@@ -98,6 +100,7 @@ struct PrimaryButton: View {
     let title: String
     var isBusy = false
     let action: () -> Void
+    @ObservedObject private var branding = GuruBranding.shared
 
     var body: some View {
         Button(action: action) {
@@ -108,7 +111,7 @@ struct PrimaryButton: View {
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity)
             .frame(height: 50)
-            .background(Color.black, in: Capsule())
+            .background(branding.accent, in: Capsule())
         }
         .buttonStyle(.plain)
         .disabled(isBusy)

@@ -4,8 +4,7 @@ import TechSeeGuru
 /// Writes one line at a time to `Documents/guru-diagnostic.log`.
 ///
 /// The app's own notes and the SDK's log, in one file a tester can get at
-/// without a cable: Settings > Scan log shows it and shares it, and the Files app
-/// lists it under On My iPhone > HomeSample.
+/// without a cable: the Files app lists it under On My iPhone > HomeSample.
 ///
 /// This is the host's choice, not the SDK's. The SDK writes nothing anywhere
 /// until an app hands it a sink; this app's sink is at the bottom of the file.

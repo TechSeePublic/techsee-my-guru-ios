@@ -1,6 +1,6 @@
 # HomeSample
 
-Sample host app: a Network tab that starts a Guru scan, and a Settings tab with the SDK version and colour pickers.
+Sample host app: a Home tab that starts a Guru scan, and a Settings tab with the Guru account, the floors and rooms, three brand palettes, and the SDK and app versions.
 
 1. Copy `HomeSample/DemoCredentials.swift.example` to `HomeSample/DemoCredentials.swift` and fill it in (git-ignored).
 2. Open `HomeSample.xcodeproj`, set your signing team, run on a device.

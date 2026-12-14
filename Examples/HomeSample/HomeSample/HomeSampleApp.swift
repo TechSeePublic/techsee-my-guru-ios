@@ -5,28 +5,28 @@ import SwiftUI
 @main
 struct HomeSampleApp: App {
     var body: some Scene {
-        WindowGroup {
-            Shell().tint(Palette.accent)
-        }
+        WindowGroup { Shell() }
     }
 }
 
-enum AppTab { case network, settings }
+enum AppTab { case home, settings }
 
-enum Route: Hashable { case diagnosticLog, qaSwitches, locationLists }
+enum Route: Hashable { case locationLists }
 
 struct Shell: View {
-    @State private var tab = AppTab.network
+    @State private var tab = AppTab.home
+    @ObservedObject private var branding = GuruBranding.shared
 
     var body: some View {
         ZStack(alignment: .bottom) {
             // Both stay alive so each tab keeps its place.
-            page(.network) { NetworkScreen() }
+            page(.home) { HomeScreen() }
             page(.settings) { SettingsScreen() }
 
             TabBar(tab: $tab).padding(.bottom, 4)
         }
         .background(Palette.page.ignoresSafeArea())
+        .tint(branding.accent)
     }
 
     private func page<Root: View>(_ page: AppTab, @ViewBuilder root: () -> Root) -> some View {
@@ -35,8 +35,6 @@ struct Shell: View {
                 .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(for: Route.self) { route in
                     switch route {
-                    case .diagnosticLog: DiagnosticLogScreen()
-                    case .qaSwitches: QASwitchesScreen()
                     case .locationLists: LocationListsScreen()
                     }
                 }

@@ -64,7 +64,7 @@ final class GuruScan: ObservableObject {
     /// Why the scan could not start or stopped, in words for the customer.
     @Published var message: String?
 
-    /// Whether the prepared scan plays a recording (Settings > QA switches).
+    /// Whether the prepared scan plays a recording (see `GuruQASwitches`).
     /// It needs no Shortcut: present it straight away.
     private(set) var isReplaying = false
 
@@ -92,8 +92,8 @@ final class GuruScan: ObservableObject {
                 apiSecret: credentials.apiSecret,
                 customerID: credentials.customerID,
                 environment: GuruEnvironment(subdomain: credentials.environment),
-                // The colors picked in Settings. See `GuruColorChoices`.
-                theme: GuruColorChoices.shared.theme
+                // The palette picked in Settings. See `GuruBranding`.
+                theme: GuruBranding.shared.palette.theme
             )
             configuration.core.uploadsEnabled = true
             configuration.core.upload = GuruUploadSettings(room: .sdkCreated, consent: .given())
@@ -110,7 +110,7 @@ final class GuruScan: ObservableObject {
                 GuruDiagnosticLog.write("prepare: GuruTexts.json was not used: \(error)")
             }
 
-            // The tester's switches (Settings > QA switches). All off unless
+            // The tester's switches (see `GuruQASwitches`). All off unless
             // somebody turned one on.
             let qa = GuruQASwitches.current
 
@@ -124,9 +124,7 @@ final class GuruScan: ObservableObject {
             }
 
             let session = try TechSeeGuru.session(configuration)
-            GuruDiagnosticLog.write(
-                "prepare: theme colors \(GuruColorChoices.describe(session.configuration.theme))"
-            )
+            GuruDiagnosticLog.write("prepare: branding palette \(GuruBranding.shared.palette.name)")
             session.debug.forcedUploadFailure = qa.failFirstUpload
                 ? .server(status: 500, reason: "forced by the QA switch") : nil
             session.debug.forcesUnsupportedDevice = qa.unsupportedDevice

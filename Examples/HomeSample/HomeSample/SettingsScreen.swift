@@ -1,11 +1,14 @@
 import SwiftUI
 import TechSeeGuru
 
-/// The SDK's version, its colors, and the tester's tools.
+/// The host's configuration: the Guru account, the scan locations and the
+/// brand colors. Also says which SDK and app build this is.
 struct SettingsScreen: View {
-    @ObservedObject private var colors = GuruColorChoices.shared
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.openURL) private var openURL
+    @ObservedObject private var branding = GuruBranding.shared
+    @AppStorage("guru.environment") private var guruEnvironment = DemoCredentials.environment
+    @AppStorage("guru.apiKey") private var guruAPIKey = DemoCredentials.apiKey
+    @AppStorage("guru.apiSecret") private var guruAPISecret = DemoCredentials.apiSecret
+    @AppStorage("guru.customerID") private var guruCustomerID = DemoCredentials.customerID
 
     var body: some View {
         ScrollView {
@@ -15,91 +18,108 @@ struct SettingsScreen: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, 12)
 
-                SectionTitle("TechSeeGuru SDK")
-                HStack {
-                    Text("SDK version").foregroundStyle(Palette.secondary)
-                    Spacer()
-                    // Read from the SDK, so it is always the one linked in.
-                    Text(GuruSDKVersion.current).fontWeight(.semibold)
-                }
-                .font(.system(size: 14))
-                .padding(.vertical, 14)
-                .card()
-
+                SectionTitle("Guru account")
                 VStack(spacing: 0) {
-                    NavigationLink(value: Route.diagnosticLog) { row("Scan log", "doc.text") }
+                    credentialField("Environment", text: $guruEnvironment)
                     Divider()
-                    NavigationLink(value: Route.qaSwitches) { row("QA switches", "switch.2") }
+                    credentialField("API key", text: $guruAPIKey)
                     Divider()
-                    NavigationLink(value: Route.locationLists) { row("Floors and rooms", "house") }
-                    if let link = GuruShortcut.installLink {
-                        Divider()
-                        Button { openURL(link) } label: { row("Add the Wi-Fi Shortcut", "square.stack.3d.down.right") }
-                    }
+                    credentialField("API secret", text: $guruAPISecret, isSecret: true)
+                    Divider()
+                    credentialField("Customer ID", text: $guruCustomerID)
                 }
-                .buttonStyle(.plain)
                 .card()
 
-                SectionTitle("SDK colors").padding(.top, 10)
-                Text("Each color is passed to the SDK in its theme and used on the next scan. "
-                     + "A color you have not picked stays the SDK's default.")
+                SectionTitle("Scan location").padding(.top, 10)
+                NavigationLink(value: Route.locationLists) { row("Floors and rooms", "house") }
+                    .buttonStyle(.plain)
+                    .card()
+
+                SectionTitle("SDK branding").padding(.top, 10)
+                Text("Pick a palette. This app uses it at once, and the SDK's screens "
+                     + "use it on the next scan.")
                     .font(.system(size: 13)).foregroundStyle(Palette.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                GuruThemePreview(theme: colors.theme)
-
-                ForEach(GuruColorChoices.groups) { group in
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(group.title).font(.system(size: 13, weight: .bold))
-                        if let note = group.note { Text(note).font(.system(size: 12)) }
+                VStack(spacing: 0) {
+                    ForEach(GuruBrandPalette.all) { palette in
+                        paletteRow(palette)
+                        if palette.id != GuruBrandPalette.all.last?.id { Divider() }
                     }
-                    .foregroundStyle(Palette.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.top, 6)
-                    VStack(spacing: 0) {
-                        ForEach(group.slots) { slot in
-                            picker(slot)
-                            if slot.id != group.slots.last?.id { Divider() }
-                        }
-                    }
-                    .card()
                 }
+                .card()
 
-                Button("Reset all colors") { colors.resetAll() }
-                    .font(.system(size: 15, weight: .bold))
-                    .disabled(!colors.hasPicks)
-                    .padding(.top, 6)
+                GuruThemePreview(theme: branding.palette.theme)
+
+                SectionTitle("About").padding(.top, 10)
+                VStack(spacing: 0) {
+                    // Read from the SDK, so it is always the one linked in.
+                    infoRow("SDK version", GuruSDKVersion.current)
+                    Divider()
+                    infoRow("App version", Self.appVersion)
+                    Divider()
+                    infoRow("App build", Self.appBuild)
+                }
+                .card()
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 96)
         }
+        .scrollDismissesKeyboard(.interactively)
         .background(Palette.card.ignoresSafeArea())
     }
 
-    private func picker(_ slot: GuruColorSlot) -> some View {
-        HStack(spacing: 10) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(slot.title).font(.system(size: 15, weight: .semibold))
-                if !slot.detail.isEmpty {
-                    Text(slot.detail).font(.system(size: 12)).foregroundStyle(Palette.secondary)
-                }
+    private static let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "-"
+    private static let appBuild = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "-"
+
+    private func paletteRow(_ palette: GuruBrandPalette) -> some View {
+        let isOn = branding.palette == palette
+        return Button { branding.palette = palette } label: {
+            HStack(spacing: 12) {
+                Circle().fill(palette.accent.light).frame(width: 26, height: 26)
+                Text(palette.name).font(.system(size: 15, weight: .semibold))
+                Spacer()
+                Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 20))
+                    .foregroundStyle(isOn ? palette.accent.light : Palette.secondary)
             }
-            Spacer(minLength: 0)
-            if colors.isPicked(slot) {
-                Button { colors.reset(slot) } label: {
-                    Image(systemName: "arrow.uturn.backward")
-                        .font(.system(size: 13, weight: .semibold))
-                        .frame(width: 32, height: 32)
-                }
-                .accessibilityLabel("Reset \(slot.title)")
-            }
-            ColorPicker(slot.title, selection: Binding(
-                get: { colors.color(for: slot, scheme: scheme) },
-                set: { colors.pick($0, for: slot) }
-            ), supportsOpacity: slot.hasOpacity)
-            .labelsHidden()
+            .foregroundStyle(Color.primary)
+            .padding(.vertical, 12)
+            .contentShape(Rectangle())
         }
-        .padding(.vertical, 10)
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+
+    private func infoRow(_ name: String, _ value: String) -> some View {
+        HStack {
+            Text(name).foregroundStyle(Palette.secondary)
+            Spacer()
+            Text(value).fontWeight(.semibold)
+        }
+        .font(.system(size: 14))
+        .padding(.vertical, 14)
+    }
+
+    private func credentialField(_ name: String, text: Binding<String>, isSecret: Bool = false) -> some View {
+        HStack {
+            Text(name)
+                .font(.system(size: 13))
+                .foregroundStyle(Palette.secondary)
+                .frame(width: 96, alignment: .leading)
+            Group {
+                if isSecret {
+                    SecureField(name, text: text)
+                } else {
+                    TextField(name, text: text)
+                }
+            }
+            .font(.system(size: 13, design: .monospaced))
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+            .multilineTextAlignment(.trailing)
+        }
+        .padding(.vertical, 12)
     }
 
     private func row(_ title: String, _ symbol: String) -> some View {
@@ -116,7 +136,7 @@ struct SettingsScreen: View {
     }
 }
 
-/// The SDK's own header, buttons and text field, drawn with the picked theme.
+/// The SDK's own header and buttons, drawn with the picked palette.
 private struct GuruThemePreview: View {
     let theme: GuruTheme
     @Environment(\.colorScheme) private var scheme
