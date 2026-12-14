@@ -1,0 +1,23 @@
+LEGAL-REVIEW-PLACEHOLDER: interim licence text, pending approval by TechSee legal. It may be replaced.
+
+TechSee Connectivity Guru iOS SDK: Licence
+
+Copyright (c) 2026 TechSee. All rights reserved.
+
+This software is the TechSee Connectivity Guru iOS SDK (the "SDK"). It is proprietary to TechSee and is not open source.
+
+1. Permitted use. You may use the SDK only if you have a valid agreement with TechSee for the Connectivity Guru service and valid credentials issued by TechSee. Under that agreement you may integrate the SDK into your own app and distribute it, in the form TechSee provides it, as part of that app to your end customers.
+
+2. Not permitted. You may not copy, modify, redistribute or sublicense the SDK on its own, reverse engineer or decompile it (except where the law allows this despite the restriction), remove its notices, or use it to build a competing product or to attack or overload the TechSee service.
+
+3. Your responsibilities. Keep your credentials secure. You are responsible for telling your end customers what data your app collects, obtaining any consents the law requires, and giving accurate App Store privacy declarations. How TechSee handles data is set out in your agreement with TechSee.
+
+4. Third-party software. The SDK contains third-party components, licensed under their own terms, as listed in THIRD-PARTY-LICENSES.
+
+5. Ownership. TechSee and its licensors own the SDK. This licence gives you the right to use it, not ownership.
+
+6. No warranty. Limited liability. THE SDK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. TO THE MAXIMUM EXTENT THE LAW ALLOWS, TECHSEE IS NOT LIABLE FOR INDIRECT OR CONSEQUENTIAL DAMAGES OR LOSS OF DATA, AND ITS TOTAL LIABILITY IS LIMITED AS SET OUT IN YOUR AGREEMENT WITH TECHSEE.
+
+7. Termination. This licence ends if you breach it or if your agreement with TechSee ends. You must then stop using the SDK and remove it from your app.
+
+8. Conflict. If this licence conflicts with your agreement with TechSee, the agreement prevails.
