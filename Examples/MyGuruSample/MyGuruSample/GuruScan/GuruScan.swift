@@ -20,10 +20,10 @@ struct GuruCredentials: Equatable {
 enum GuruShortcut {
 
     /// The name the Shortcut has on the customer's phone.
-    static let name = "HomeSample"
+    static let name = "MyGuruSample"
 
     /// The Shortcut's iCloud link, where the customer adds it.
-    static let installLink = URL(string: "https://www.icloud.com/shortcuts/2641b1f856ad40b3ab8d95136ac647ba")
+    static let installLink = URL(string: "https://www.icloud.com/shortcuts/eb6327250a684bf58a7e812aa5d87c10")
 
     /// This app's URL scheme, registered under URL Types. The Shortcuts app
     /// uses it to come back here when a run fails.
@@ -131,7 +131,7 @@ final class GuruScan: ObservableObject {
             session.debug.forcesAccountSettingsUnavailable = qa.noAccountSettings
             if qa.recordScan, !isReplaying {
                 let recorder = ScanTraceRecorder(
-                    about: "HomeSample, SDK \(GuruSDKVersion.current), "
+                    about: "MyGuruSample, SDK \(GuruSDKVersion.current), "
                         + "floor \(floor.map(String.init) ?? "none"), "
                         + "room \(room ?? "none")"
                 )

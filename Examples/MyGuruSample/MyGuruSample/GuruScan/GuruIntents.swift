@@ -1,6 +1,6 @@
 //
 //  GuruIntents.swift
-//  HomeSample
+//  MyGuruSample
 //
 //  Created by Hanoch Mordkovich on 26/11/2026.
 //

@@ -12,26 +12,26 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A1000006 /* HomeSample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HomeSample.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1000006 /* MyGuruSample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MyGuruSample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		4713B41330B87632001C0BCB /* Exceptions for "HomeSample" folder in "HomeSample" target */ = {
+		4713B41330B87632001C0BCB /* Exceptions for "MyGuruSample" folder in "MyGuruSample" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = A1000007 /* HomeSample */;
+			target = A1000007 /* MyGuruSample */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		A1000002 /* HomeSample */ = {
+		A1000002 /* MyGuruSample */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				4713B41330B87632001C0BCB /* Exceptions for "HomeSample" folder in "HomeSample" target */,
+				4713B41330B87632001C0BCB /* Exceptions for "MyGuruSample" folder in "MyGuruSample" target */,
 			);
-			path = HomeSample;
+			path = MyGuruSample;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -59,7 +59,7 @@
 		A1000004 = {
 			isa = PBXGroup;
 			children = (
-				A1000002 /* HomeSample */,
+				A1000002 /* MyGuruSample */,
 				4713B40E30B8589E001C0BCB /* Frameworks */,
 				A1000005 /* Products */,
 			);
@@ -68,7 +68,7 @@
 		A1000005 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A1000006 /* HomeSample.app */,
+				A1000006 /* MyGuruSample.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -76,9 +76,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A1000007 /* HomeSample */ = {
+		A1000007 /* MyGuruSample */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A100000A /* Build configuration list for PBXNativeTarget "HomeSample" */;
+			buildConfigurationList = A100000A /* Build configuration list for PBXNativeTarget "MyGuruSample" */;
 			buildPhases = (
 				A1000008 /* Sources */,
 				A1000003 /* Frameworks */,
@@ -89,15 +89,15 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				A1000002 /* HomeSample */,
+				A1000002 /* MyGuruSample */,
 			);
-			name = HomeSample;
+			name = MyGuruSample;
 			packageProductDependencies = (
 				4713B41C30B883F4001C0BCB /* TechSeeGuru */,
 				4713B41E30B883F4001C0BCB /* TechSeeGuruShortcuts */,
 			);
-			productName = HomeSample;
-			productReference = A1000006 /* HomeSample.app */;
+			productName = MyGuruSample;
+			productReference = A1000006 /* MyGuruSample.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -110,7 +110,7 @@
 				LastSwiftUpdateCheck = 2650;
 				LastUpgradeCheck = 2650;
 			};
-			buildConfigurationList = A100000D /* Build configuration list for PBXProject "HomeSample" */;
+			buildConfigurationList = A100000D /* Build configuration list for PBXProject "MyGuruSample" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -127,7 +127,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A1000007 /* HomeSample */,
+				A1000007 /* MyGuruSample */,
 			);
 		};
 /* End PBXProject section */
@@ -158,13 +158,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOL_FRAMEWORKS = SwiftUI;
-				CODE_SIGN_ENTITLEMENTS = HomeSample/HomeSample.entitlements;
+				CODE_SIGN_ENTITLEMENTS = MyGuruSample/MyGuruSample.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = HomeSample/Info.plist;
+				INFOPLIST_FILE = MyGuruSample/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Used to scan your home and map Wi-Fi coverage onto the rooms.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Used to measure the Wi-Fi network in your home.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Used to identify the Wi-Fi network you are connected to while scanning.";
@@ -192,13 +192,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOL_FRAMEWORKS = SwiftUI;
-				CODE_SIGN_ENTITLEMENTS = HomeSample/HomeSample.entitlements;
+				CODE_SIGN_ENTITLEMENTS = MyGuruSample/MyGuruSample.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = HomeSample/Info.plist;
+				INFOPLIST_FILE = MyGuruSample/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Used to scan your home and map Wi-Fi coverage onto the rooms.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Used to measure the Wi-Fi network in your home.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Used to identify the Wi-Fi network you are connected to while scanning.";
@@ -264,7 +264,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A100000A /* Build configuration list for PBXNativeTarget "HomeSample" */ = {
+		A100000A /* Build configuration list for PBXNativeTarget "MyGuruSample" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A100000B /* Debug */,
@@ -273,7 +273,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A100000D /* Build configuration list for PBXProject "HomeSample" */ = {
+		A100000D /* Build configuration list for PBXProject "MyGuruSample" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A100000E /* Debug */,

@@ -27,7 +27,7 @@ The full integration guide, branding guide, Shortcut installation guide and trou
 
 **My Connectivity Guru - iOS** — <https://knowledge.techsee.me/category/6b19356b4ee2e56c4ac66964>
 
-A runnable sample app is in [`Examples/HomeSample`](Examples/HomeSample). Copy `DemoCredentials.swift.example` to `DemoCredentials.swift` and add your own test credentials before you run it.
+A runnable sample app is in [`Examples/MyGuruSample`](Examples/MyGuruSample). Copy `DemoCredentials.swift.example` to `DemoCredentials.swift` and add your own test credentials before you run it.
 
 ## Versions
 

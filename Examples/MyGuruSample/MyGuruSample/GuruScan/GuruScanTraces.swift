@@ -5,7 +5,7 @@ import TechSeeGuru
 /// camera and nobody walking (see `GuruQASwitches`).
 ///
 /// `Documents/guru-scan-trace.json`: the Files app lists it under
-/// On My iPhone > HomeSample, and a file of that name put there by hand is
+/// On My iPhone > MyGuruSample, and a file of that name put there by hand is
 /// replayed the same way. It holds the Wi-Fi names of the place it was
 /// recorded, so it is for a tester's own network.
 enum GuruScanTraces {

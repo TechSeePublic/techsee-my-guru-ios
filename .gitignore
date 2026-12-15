@@ -1,6 +1,6 @@
 # Your own test credentials for the sample. Copy DemoCredentials.swift.example to
 # DemoCredentials.swift and fill it in; this keeps it out of git.
-Examples/HomeSample/HomeSample/DemoCredentials.swift
+Examples/MyGuruSample/MyGuruSample/DemoCredentials.swift
 
 xcuserdata/
 .DS_Store

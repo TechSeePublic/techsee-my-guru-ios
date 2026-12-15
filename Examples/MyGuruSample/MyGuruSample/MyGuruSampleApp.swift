@@ -3,7 +3,7 @@ import SwiftUI
 /// The sample host for the TechSeeGuru SDK: one screen that runs the SDK's
 /// flow and one that sets it up. The integration itself is in `GuruScan/`.
 @main
-struct HomeSampleApp: App {
+struct MyGuruSampleApp: App {
     var body: some Scene {
         WindowGroup { Shell() }
     }
